@@ -1,0 +1,12 @@
+{
+  "name": "physicslab",
+  "version": "1.0.0",
+  "description": "PhysicsLab: advanced physics labs, quiz and progress tracker",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "animejs": "3.2.2"
+  }
+}

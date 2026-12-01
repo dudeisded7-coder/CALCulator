@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#111310">
+    <meta name="description" content="CALCulator is a hands-on JEE mathematics campaign: build foundations, experiment with interactive math tools, and learn calculus one stage at a time.">
+    <link rel="manifest" href="/manifest.webmanifest">
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <title>CALCulator — JEE math, built by doing</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/content.js" defer></script>
+    <script src="/toolkits.js" defer></script>
+    <script src="/vendor/anime.min.js" defer></script>
+    <script src="/app.js" defer></script>
+    <script src="/install.js" defer></script>
+  </head>
+  <body>
+    <div class="backdrop-grid" aria-hidden="true"></div>
+    <div class="app-layout">
+      <aside class="sidebar" id="sidebar">
+        <a class="wordmark" href="#/" aria-label="CALCulator home">
+          <span class="wordmark-mark" aria-hidden="true">∫</span>
+          <span>CALCulator<span class="wordmark-period">.</span></span>
+        </a>
+        <div class="sidebar-label">CALCULUS TRACK <span>20 STAGES</span></div>
+        <nav class="chapter-list" id="chapter-list" aria-label="Calculus chapters"></nav>
+        <div class="sidebar-bottom">
+          <div class="streak-card">
+            <span class="streak-mark" aria-hidden="true">↗</span>
+            <p>A little every day.<br><strong>A lot, over time.</strong></p>
+          </div>
+          <span class="sidebar-footnote">BUILT FOR THE CURIOUS<br>AND THE JEE-BOUND.</span>
+        </div>
+      </aside>
+
+      <main class="main-shell">
+        <header class="topbar">
+          <button class="menu-toggle" id="menu-toggle" aria-label="Open chapter menu" aria-expanded="false">☰</button>
+          <div class="topbar-crumb" id="topbar-crumb">CALCulator <span>/</span> START HERE</div>
+          <div class="topbar-actions">
+            <span class="server-indicator" id="server-indicator"><span></span> Connecting</span>
+            <button class="topbar-button topbar-feature" data-route="/physics" aria-label="Open Physics Lab" title="Physics Lab"><span class="topbar-feature-label">Physics Lab</span><span class="topbar-feature-short">Physics</span></button>
+            <button class="topbar-button topbar-feature" data-route="/trigonometry-platform" aria-label="Open Trigo by Aarush Samal" title="Trigo by Aarush Samal"><span class="topbar-feature-label">Trigo · Aarush</span><span class="topbar-feature-short">Trigo</span></button>
+            <button class="topbar-button topbar-feature" data-route="/study-shelf" aria-label="Open Study Shelf" title="Study Shelf"><span class="topbar-feature-label">Study Shelf</span><span class="topbar-feature-short">Shelf</span></button>
+            <button class="topbar-button search-trigger" id="search-open" aria-haspopup="dialog">Find a lesson or tool <kbd>Ctrl K</kbd></button>
+            <button class="topbar-button" data-route="/arcade">Arcade <span aria-hidden="true">↗</span></button>
+            <button class="avatar-button" id="avatar-button" aria-label="Sign in or open your learner account">?</button>
+          </div>
+        </header>
+
+        <div class="page-shell" id="app-view" aria-live="polite">
+          <div class="loading-state">Setting up your campaign…</div>
+        </div>
+
+        <footer class="site-footer">
+          <span>CALCulator <span aria-hidden="true">·</span> THE JEE MATH CAMPAIGN</span>
+          <span>Show your working. Earn your next rank.</span>
+        </footer>
+      </main>
+
+      <aside class="tutor-rail" aria-label="Tutor desk">
+        <div class="tutor-topline"><span class="tutor-dot"></span> YOUR TUTOR DESK</div>
+        <div class="tutor-heading">
+          <span class="tutor-eyebrow">NO RUSH. NO SILLY QUESTIONS.</span>
+          <h2>Need a nudge?</h2>
+          <p>Bring one small question. We'll work it out together.</p>
+        </div>
+        <div class="tutor-note" id="tutor-context">
+          <span class="tutor-note-index">A GOOD PLACE TO START</span>
+          <p>Why does a derivative tell us the slope <em>right here?</em></p>
+          <button class="suggested-question" data-question="Why does a derivative tell us the slope right here?">Ask me about slopes <span>→</span></button>
+        </div>
+        <div class="chat-messages" id="chat-messages" aria-live="polite">
+          <div class="chat-line tutor-message">
+            <span class="chat-avatar">f.</span>
+            <p>Hi. Pick any chapter to get started, and tell me where things stop making sense. No account needed to read and explore.</p>
+          </div>
+        </div>
+        <form class="chat-form" id="chat-form">
+          <label class="sr-only" for="chat-input">Ask the tutor a question</label>
+          <textarea id="chat-input" rows="2" maxlength="1200" placeholder="I don't understand…"></textarea>
+          <button type="submit" aria-label="Send question">↑</button>
+        </form>
+        <div class="tutor-privacy">GENTLE GUIDANCE <span aria-hidden="true">·</span> NOT A SHORTCUT</div>
+        <div class="rail-separator"></div>
+        <section class="side-resource" aria-label="Course resources">
+          <div class="tutor-topline">ON YOUR READING LIST</div>
+          <a class="resource-shortcut" href="#/notes">Your notebook & formulas <span>↗</span></a>
+          <a class="resource-shortcut" href="#/flashcards">Review yesterday's ideas <span>↗</span></a>
+        </section>
+      </aside>
+    </div>
+    <div class="mobile-scrim" id="mobile-scrim"></div>
+    <dialog class="search-dialog" id="search-dialog" aria-labelledby="search-title">
+      <div class="search-dialog-header">
+        <label class="sr-only" id="search-title" for="course-search">Find a lesson, formula, or topic</label>
+        <span aria-hidden="true">⌕</span>
+        <input id="course-search" type="search" placeholder="Find a lesson, tool, formula, or topic…" autocomplete="off">
+        <kbd>ESC</kbd>
+      </div>
+      <div class="search-results" id="search-results" aria-live="polite"></div>
+      <div class="search-dialog-footer">CALCulator <span>·</span> THE JEE MATH CAMPAIGN</div>
+    </dialog>
+  </body>
+</html>
